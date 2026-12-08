@@ -23,4 +23,6 @@ Step  Title                                                   Status        Date
 
 Current step notes:
 - Steps 01-10 done (loss 5.35 after 5 epochs). Next: Step 11 (evaluate).
+- Paused 2026-12-07 after Step 10. Step 11 not started.
+- Optional before Step 11: python src\train.py --resume --epochs 20 (about 20 min).
 - Workflow: code in src/*.py, experiments in VS Code notebooks (notebooks/), not Colab.
