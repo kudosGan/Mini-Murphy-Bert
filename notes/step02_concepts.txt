@@ -1,0 +1,46 @@
+STEP 02: BERT CONCEPTS                                 2026-12-07
+
+WHAT WE LEARNED (no code)
+How text becomes numbers, and how tokens share information.
+
+KEY IDEAS
+- Token: a word or word piece. Each has an ID in the vocabulary.
+- [CLS] starts the input, [SEP] ends a sentence.
+- Embedding: a list of numbers for each token, learned in training.
+- Position embedding is added so word order matters.
+- Attention: each token mixes in information from all tokens.
+- BERT looks both left and right.
+
+FORMULAS AND SHAPES
+IDs (batch, seq_len) -> embeddings (batch, seq_len, hidden)
+score = dot product; weights = softmax(scores);
+new vector = weighted sum. Shape stays (batch, seq_len, hidden).
+
+WORKED EXAMPLE  ("the river bank", updating "bank")
+the=[0,1] river=[2,0] bank=[1,1]
+scores  = [1, 2, 2]
+weights = [0.16, 0.42, 0.42]
+new bank = [1.27, 0.58]   (by hand with rounded weights: [1.26, 0.58])
+
+CODE
+None in this step.
+
+MISTAKES AND FIXES
+None.
+
+SELF-TEST
+1. What is a token?
+2. Why add position embeddings?
+3. Dot product of [1,1] and [2,0]?
+4. What do attention weights add up to?
+5. Can a BERT token look to the right?
+
+ANSWERS
+1. A word or word piece.
+2. So the model knows word order.
+3. 2
+4. 1
+5. Yes.
+
+GO DEEPER LATER
+- Query, Key, Value and dividing by sqrt(size) (Step 06).

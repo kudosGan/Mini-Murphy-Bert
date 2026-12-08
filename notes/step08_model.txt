@@ -1,0 +1,44 @@
+STEP 08: FULL MINI-BERT                                2026-12-07
+
+WHAT WE BUILT
+src/model.py: MiniBert (body) and MiniBertForMLM (body + MLM head).
+
+KEY IDEAS
+- Body: embeddings then 6 encoder blocks.
+- MLM head: scores all 8,000 tokens at every position.
+- Logits: raw scores before softmax.
+- Weight tying: head reuses the token embedding table.
+- Weights start small (std 0.02).
+
+SHAPES
+ids (B, L) -> hidden (B, L, 256) -> logits (B, L, 8000)
+Parameters: 2,081,792 + 4,738,560 + 74,304 = 6,894,656
+
+CODE
+- init_weights: small random start, zero bias, zero [PAD] row.
+- MiniBert.forward: build padding mask, embed, run blocks.
+- MiniBertForMLM.forward: body, dense, GELU, norm, decoder.
+- count_parameters: counts shared weights once.
+
+CHECK
+Untrained loss 8.9, close to ln(8000) = 8.99 (pure guessing).
+
+MISTAKES AND FIXES
+None.
+
+SELF-TEST
+1. Shape of the logits?
+2. How many encoder blocks?
+3. What does weight tying save?
+4. Why is the starting loss near 8.99?
+5. Which part is reused for IMDb later?
+
+ANSWERS
+1. (batch, seq_len, 8000)
+2. 6
+3. About 2 million parameters (8000 x 256).
+4. The model guesses evenly among 8,000 tokens.
+5. MiniBert, the body. The MLM head is replaced.
+
+GO DEEPER LATER
+- Effect of initialization size.

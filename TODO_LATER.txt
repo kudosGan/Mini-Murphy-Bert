@@ -1,0 +1,13 @@
+TODO LATER
+==========
+Topics we skipped or want to revisit. Format: [step] topic: why it was postponed
+
+[03] Data quality and size effects: try in Step 14 experiments
+[04] How WordPiece training picks pieces: not needed to build BERT
+[05] Learned vs sine/cosine positions: BERT uses learned, compare later
+[06] Plot attention weights: more interesting after training (Step 13)
+[07] Pre-norm vs post-norm: try in Step 14 experiments
+[08] Effect of initialization size: optional experiment (Step 14)
+[09] Next Sentence Prediction: original BERT has it, we skip to keep it simple
+[09] Train on all of WikiText (build_chunks num_lines=None): after the small run works
+[10] How AdamW works inside: not needed to use it

@@ -1,0 +1,28 @@
+# data and model weights (large, never commit)
+data/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# virtual environments
+venv/
+.venv/
+
+# python cache
+__pycache__/
+*.pyc
+
+# secrets
+.env
+*.key
+*token*
+!*tokenizer*
+*secret*
+*password*
+
+# editor / OS
+.vscode/
+.ipynb_checkpoints/
+Thumbs.db

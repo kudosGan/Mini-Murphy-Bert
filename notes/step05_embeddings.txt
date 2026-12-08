@@ -1,0 +1,40 @@
+STEP 05: EMBEDDINGS LAYER                              2026-12-07
+
+WHAT WE BUILT
+src/config.py (all sizes) and src/embeddings.py (BertEmbeddings).
+
+KEY IDEAS
+- Three lookup tables: token, position, segment. Add their rows.
+- LayerNorm rescales each token to mean 0, spread about 1.
+- Dropout zeroes random numbers in training; off in eval().
+- Values start random and are learned in training.
+
+SHAPES
+input_ids (batch, seq_len) -> output (batch, seq_len, 256)
+Parameters: token 2,048,000 + position 32,768 + segment 512
++ LayerNorm 512 = 2,081,792
+
+CODE
+- BertConfig: the size settings.
+- __init__: creates the tables, LayerNorm, dropout.
+- forward: looks up, adds, normalises, applies dropout.
+
+MISTAKES AND FIXES
+None.
+
+SELF-TEST
+1. Output shape for input (4, 10)?
+2. Why position embeddings?
+3. Largest allowed input length?
+4. What does eval() change here?
+5. What happens with an ID of 8000?
+
+ANSWERS
+1. (4, 10, 256)
+2. So word order is known.
+3. 128
+4. Turns dropout off.
+5. Error: valid IDs are 0 to 7999.
+
+GO DEEPER LATER
+- Learned positions vs fixed sine/cosine positions.

@@ -1,0 +1,46 @@
+STEP 04: TOKENIZER                                     2026-12-07
+
+WHAT WE BUILT
+src/tokenizer.py learns an 8,000-piece WordPiece vocabulary from
+WikiText and saves it to data/tokenizer.json.
+
+KEY IDEAS
+- WordPiece takes the longest known piece, then continues.
+- "##" means the piece joins the one before it.
+- Lowercase: "The" and "the" are the same token.
+- [PAD]=0 [UNK]=1 [CLS]=2 [SEP]=3 [MASK]=4
+
+SHAPES
+One sentence -> list of IDs of length seq_len. A batch (after
+padding, Step 09) is (batch, seq_len).
+Segment IDs: 0 for sentence A, 1 for sentence B.
+
+CODE (src/tokenizer.py)
+- train_tokenizer(): learns the vocabulary, adds [CLS]/[SEP], saves.
+- load_tokenizer(): loads the file, or trains if it is missing.
+- Test block: encodes, decodes and checks the vocabulary size.
+
+REAL OUTPUT
+"The cats were playing happily in Tokyo." ->
+[CLS] the cat ##s were playing happ ##ily in to ##ky ##o . [SEP]
+
+MISTAKES AND FIXES
+- .gitignore "*token*" also blocked tokenizer.py. Fixed with
+  "!*tokenizer*".
+
+SELF-TEST
+1. What does ## mean?
+2. What is the ID of [MASK]?
+3. Why did "tokyo" split into 3 pieces?
+4. What do segment IDs show?
+5. What is [PAD] for?
+
+ANSWERS
+1. The piece attaches to the previous one.
+2. 4
+3. It is not in the 8,000-piece vocabulary as a whole word.
+4. Which sentence each token belongs to.
+5. Making sequences the same length.
+
+GO DEEPER LATER
+- How the WordPiece trainer chooses which pieces to keep.

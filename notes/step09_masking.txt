@@ -1,0 +1,48 @@
+STEP 09: MLM MASKING AND DATALOADER                    2026-12-07
+
+WHAT WE BUILT
+src/mlm_data.py: build_chunks, mask_tokens, make_loader.
+
+KEY IDEAS
+- Choose about 15% of tokens: 80% [MASK], 10% random, 10% same.
+- Labels hold the answer; -100 means "not graded".
+- [CLS], [SEP], [PAD] are never chosen.
+- Masking is done fresh each batch, so epochs differ.
+
+SHAPES
+chunks (num_chunks, 128); batch: inputs and labels (64, 128)
+
+REAL NUMBERS
+First 200,000 train lines -> 111,603 chunks (1,744 batches).
+Validation -> 2,116 chunks.
+Measured: chosen 15.0%, [MASK] 79.9%, same 10.2%, random 9.9%.
+
+CODE
+- build_chunks(): tokenize, join, cut into 126 + [CLS]/[SEP], cache.
+- mask_tokens(): applies the 15% and 80/10/10 rules.
+- make_loader(): shuffles and returns (inputs, labels) batches.
+
+SHORTCUTS (different from original BERT)
+- No Next Sentence Prediction task; segments are all 0.
+- Chunks can cut sentences in half.
+- Only about 11% of the training lines are used.
+
+MISTAKES AND FIXES
+None.
+
+SELF-TEST
+1. What share of tokens is chosen?
+2. What does label -100 mean?
+3. Why keep 10% unchanged?
+4. Batch shape?
+5. What if labels held every token, not -100?
+
+ANSWERS
+1. About 15%.
+2. Do not count it in the loss.
+3. So the model builds good vectors for visible words too.
+4. (64, 128)
+5. The model would score well by just copying the input.
+
+GO DEEPER LATER
+- Next Sentence Prediction.

@@ -1,0 +1,14 @@
+# PyTorch with CUDA 12.6 (works with NVIDIA driver 571.96 on an RTX 2070 SUPER).
+# Install it FIRST with this exact command, because the CUDA build lives on PyTorch's own index:
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1
+
+# Jupyter kernel so VS Code notebooks can use this venv
+ipykernel
+
+# PyTorch warns on import without it
+numpy
+
+# Added in later steps:
+datasets      # Step 03: WikiText-103, IMDb
+tokenizers    # Step 04: WordPiece tokenizer

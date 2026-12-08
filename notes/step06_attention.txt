@@ -1,0 +1,44 @@
+STEP 06: SELF-ATTENTION                                2026-12-07
+
+WHAT WE BUILT
+src/attention.py: attention() (one head) and MultiHeadAttention.
+
+KEY IDEAS
+- Query: what I look for. Key: what I offer. Value: what I give.
+- Scores are scaled by sqrt(head size) before softmax.
+- Padding mask: [PAD] gets score -inf, so weight 0.
+- 4 heads can each learn to look for something different.
+
+FORMULA AND SHAPES
+Attention = softmax(Q K^T / sqrt(d)) V
+x (batch, seq_len, 256) -> Q,K,V (batch, 4, seq_len, 64)
+weights (batch, 4, seq_len, seq_len) -> output (batch, seq_len, 256)
+Parameters: 4 x (256x256 + 256) = 263,168
+
+CODE
+- attention(): scores, mask, softmax, mix values.
+- split_heads(): cuts 256 numbers into 4 groups of 64.
+- forward(): make Q,K,V, attend, glue heads, final Linear.
+
+HAND EXAMPLE
+Q=[1,1] -> weights [0.20,0.40,0.40] -> new bank [1.0, 2.41]
+
+MISTAKES AND FIXES
+None.
+
+SELF-TEST
+1. What do the weights in one row add up to?
+2. Head size here?
+3. Why divide by sqrt(d)?
+4. Why mask padding?
+5. What if hidden were 250 with 4 heads?
+
+ANSWERS
+1. 1
+2. 64
+3. To stop softmax from focusing on one word only.
+4. [PAD] has no meaning.
+5. The assert fails: 250 cannot be split evenly by 4.
+
+GO DEEPER LATER
+- Plotting attention weights from the trained model.

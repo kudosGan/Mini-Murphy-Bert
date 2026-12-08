@@ -1,0 +1,11 @@
+I am building Mini-BERT (~7M params) from scratch in PyTorch to learn BERT.
+Project folder: C:\Users\kudosML\Desktop\mini-bert (venv: .venv, RTX 2070 SUPER).
+Read PROGRESS.txt and TODO_LATER.txt first.
+
+Current step: Step 03 - download WikiText-103 (Salesforce/wikitext,
+wikitext-103-raw-v1) into data/ with Hugging Face datasets, and inspect it.
+Code goes in src/ in small pieces, each line explained.
+
+Explain in small, short pieces with simple words. Do not ask me quiz questions.
+Ask before downloading. At the end write notes/step03_data.txt, update
+GLOSSARY.txt, README.txt, requirements.txt and PROGRESS.txt, then wait for "next".

@@ -1,0 +1,41 @@
+STEP 03: DATA                                          2026-12-07
+
+WHAT WE BUILT
+src/data.py downloads WikiText-103 (raw) and inspects it.
+
+KEY IDEAS
+- BERT learns from plain text; hidden words are the answers.
+- train = learning, validation = checking, test = final check.
+- Raw data has empty lines and headings that we filter out.
+
+NUMBERS (real output)
+train 1,801,350 lines, validation 3,760, test 4,358.
+First 10,000 train lines: 4,849 useful, 5,151 empty or headings,
+average 111.6 words per useful line. No tensors yet.
+
+CODE (src/data.py)
+- load_wikitext(): returns the three splits; downloads once.
+- is_useful(text): False for empty lines and " = headings = ".
+- Test block: prints splits, sample lines and counts.
+
+MISTAKES AND NOTES
+- The raw download went to C:\Users\kudosML\.cache\huggingface\hub,
+  not data/. cache_dir only moved the prepared copy into data/.
+- Symlink and HF_TOKEN warnings are harmless here.
+
+SELF-TEST
+1. Which split does the model learn from?
+2. Why filter lines?
+3. Do we need human labels for pretraining?
+4. What does validation do?
+5. What does the raw version keep?
+
+ANSWERS
+1. train
+2. Empty lines and headings teach little.
+3. No, the hidden word is the answer.
+4. Checks progress on text not used for learning.
+5. The original words, not <unk>.
+
+GO DEEPER LATER
+- How data quality and size affect the model.

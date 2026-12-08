@@ -1,0 +1,45 @@
+STEP 10: TRAINING                                      2026-12-07
+
+WHAT WE BUILT
+src/train.py (training loop) and src/try_it.py (manual test).
+
+KEY IDEAS
+- One step: guess, measure loss, compute gradients, clip, update.
+- AdamW updates the weights; no weight decay on biases/LayerNorm.
+- Learning rate: warmup up, then straight down to 0.
+- Gradient clipping at 1.0 limits big updates.
+- fp16 uses smaller numbers: faster and less memory.
+
+SHAPES AND FORMULAS
+inputs (64,128) -> logits (64,128,8000) -> one loss number
+loss = -ln(probability given to the correct token)
+
+CODE (src/train.py)
+- lr_factor(): the warmup/decay curve.
+- make_optimizer(): AdamW with two parameter groups.
+- main(): loop, logging, checkpoints, --test, --resume.
+
+MY RESULT (8,720 steps = 5 epochs)
+loss: step 100 8.62, 1000 6.47, 5000 6.05, 8720 5.35
+Guesses are on topic sometimes but still weak.
+"she plays the [MASK] in the band" -> band, song, album, music
+
+MISTAKES AND FIXES
+- Terminal used the wrong Python (moved venv). See step 01 notes.
+
+SELF-TEST
+1. What does loss measure?
+2. Starting loss for 8,000 tokens?
+3. Why warmup?
+4. What does clipping do?
+5. What if we forgot optimizer.zero_grad()?
+
+ANSWERS
+1. How wrong the guesses are.
+2. About 8.99.
+3. Big early updates can unbalance a random model.
+4. Limits the size of the gradients.
+5. Gradients would pile up across steps and updates would be wrong.
+
+GO DEEPER LATER
+- How AdamW works inside.

@@ -1,0 +1,17 @@
+I am building Mini-BERT (~7M params) from scratch in PyTorch to learn BERT.
+Project folder: C:\Users\kudosML\Desktop\mini-bert (VS Code, Windows 11, PowerShell).
+Hardware: NVIDIA RTX 2070 SUPER 8 GB, driver 571.96. venv at .venv (Python 3.12).
+I use VS Code Jupyter notebooks (notebooks/) for experiments; real code lives in src/.
+
+Read PROGRESS.txt, TODO_LATER.txt and README.txt first.
+
+Current step: Step 01 - Environment: Python, venv, PyTorch, GPU check.
+Goal: install torch 2.14.1+cu126 and ipykernel into .venv, run src/check_env.py,
+and confirm PyTorch sees the GPU (CUDA available, device name, a matmul on GPU).
+Also make the VS Code notebook notebooks/step01_environment.ipynb use the .venv kernel.
+
+Teach me: why (with an analogy), the concept, code in small pieces with every line
+explained and tensor shapes stated, run it and explain the output, ask me 3 questions
+(easy / medium / "what would break if..."), then write notes/step01_environment.txt,
+update GLOSSARY.txt and PROGRESS.txt. Ask before downloading anything large.
+Stop after this step and wait for me to type "next".

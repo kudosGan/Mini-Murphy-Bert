@@ -1,0 +1,41 @@
+STEP 07: ENCODER BLOCK                                 2026-12-07
+
+WHAT WE BUILT
+src/encoder.py: FeedForward and EncoderBlock.
+
+KEY IDEAS
+- Attention mixes words; feed-forward processes each word alone.
+- GELU: bends the line, so two layers can do more than one.
+- Residual: output = input + change. Helps deep models train.
+- LayerNorm keeps numbers in a steady range.
+- BERT is "post-norm": LayerNorm comes after the add.
+
+SHAPES AND FORMULAS
+x = LayerNorm(x + Attention(x))
+x = LayerNorm(x + FeedForward(x))
+Shape stays (batch, seq_len, 256). Inside FFN: 256 -> 1024 -> 256.
+Parameters per block: 263,168 + 525,568 + 1,024 = 789,760
+
+CODE
+- FeedForward: Linear, GELU, Linear.
+- EncoderBlock.forward: attention step, then feed-forward step.
+
+MISTAKES AND FIXES
+None.
+
+SELF-TEST
+1. What is a residual connection?
+2. Does feed-forward mix different words?
+3. Width inside the feed-forward?
+4. What if we removed GELU?
+5. Why must input and output shapes match?
+
+ANSWERS
+1. Adding the input back to the output.
+2. No.
+3. 1024
+4. The two Linear layers act like one.
+5. For the residual add, and for stacking blocks.
+
+GO DEEPER LATER
+- Pre-norm vs post-norm.

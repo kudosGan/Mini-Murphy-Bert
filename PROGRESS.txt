@@ -1,0 +1,26 @@
+MINI-BERT PROGRESS
+==================
+Status values: NOT STARTED / IN PROGRESS / DONE
+Hardware: NVIDIA GeForce RTX 2070 SUPER (8 GB), Windows 11, Python 3.12 venv
+
+Step  Title                                                   Status        Date
+----  ------------------------------------------------------  ------------  ----------
+01    Environment: Python, venv, PyTorch, GPU check           DONE          2026-12-07
+02    BERT concepts: tokens, embeddings, attention (by hand)  DONE          2026-12-07
+03    Data: download WikiText-103, inspect it                 DONE          2026-12-07
+04    Tokenizer: WordPiece, special tokens, [CLS] [SEP] [MASK] DONE          2026-12-07
+05    Embeddings layer (token + position + segment)           DONE          2026-12-07
+06    Self-attention, from one head to multi-head             DONE          2026-12-07
+07    Feed-forward, residuals, LayerNorm = one encoder block  DONE          2026-12-07
+08    Assemble the full Mini-BERT, count parameters           DONE          2026-12-07
+09    MLM masking (15% rule, 80/10/10) and the DataLoader     DONE          2026-12-07
+10    Training loop: loss, AdamW, LR warmup, grad clipping    DONE          2026-12-07
+11    Evaluate, save/load checkpoints, read the loss curve    NOT STARTED
+12    Fine-tuning: classification head, train on IMDb        NOT STARTED
+13    Inference: predict masked words, classify new text      NOT STARTED
+14    Experiments: change layers/heads/size, see what happens NOT STARTED
+15    Wrap-up: review quiz, compare with GPT (causal mask)    NOT STARTED
+
+Current step notes:
+- Steps 01-10 done (loss 5.35 after 5 epochs). Next: Step 11 (evaluate).
+- Workflow: code in src/*.py, experiments in VS Code notebooks (notebooks/), not Colab.

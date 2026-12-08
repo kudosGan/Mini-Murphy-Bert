@@ -1,0 +1,75 @@
+GLOSSARY
+========
+One plain-English line per term. Grouped by the step where it first appeared.
+
+
+Step 01
+- venv: a private set of Python packages for one project.
+- GPU: a chip that does many small calculations at once.
+- CUDA: NVIDIA's system for running calculations on the GPU.
+- Tensor: a grid of numbers (list, table, or more dimensions).
+- Shape: the size of each dimension, e.g. (2, 3).
+
+Step 02
+- Token: a word or piece of a word.
+- Vocabulary: the list of all tokens, each with an ID.
+- [CLS]: special first token, used to sum up the input.
+- [SEP]: special token that ends a sentence.
+- Embedding: a list of learned numbers standing for a token.
+- Attention: each token mixes in information from other tokens.
+- Dot product: multiply matching numbers, then add.
+- Softmax: turns scores into positive weights that add up to 1.
+
+Step 03
+- Dataset split: a separate part of the data (train / validation / test).
+- Pretraining: first training on lots of plain text.
+- Cache: a saved copy so it is not downloaded again.
+
+Step 04
+- Tokenizer: tool that turns text into token IDs and back.
+- WordPiece: splits words into the longest known pieces.
+- [PAD]: filler to make inputs the same length.
+- [UNK]: stands for something not in the vocabulary.
+- [MASK]: a hidden token the model must guess.
+- Segment ID: says whether a token is in sentence A (0) or B (1).
+
+Step 05
+- Parameter: a number the model learns.
+- LayerNorm: rescales each token's numbers to a steady range.
+- Dropout: randomly zeroes numbers during training.
+- Hidden size: how many numbers describe each token.
+
+Step 06
+- Query / Key / Value: what a token seeks / offers / hands over.
+- Head: one independent attention calculation.
+- Padding mask: tells attention to ignore [PAD].
+- Linear layer: multiplies by a learned matrix and adds a bias.
+
+Step 07
+- Feed-forward: two Linear layers applied to each token alone.
+- GELU: a smooth "bend" that shrinks negative numbers toward 0.
+- Residual connection: adding a layer's input to its output.
+- Encoder block: attention + feed-forward, each with add and norm.
+
+Step 08
+- Logits: raw scores before softmax.
+- MLM head: layer that guesses the token at each position.
+- Weight tying: two parts sharing the same learned numbers.
+- Initialization: the starting values of the weights.
+- Loss: a number saying how wrong the model is (lower is better).
+
+Step 09
+- MLM: Masked Language Modeling, guessing hidden tokens.
+- Chunk: a fixed-length piece of text (128 tokens).
+- Batch: several examples processed together.
+- DataLoader: PyTorch tool that hands out batches.
+- Epoch: one full pass through the training data.
+
+Step 10
+- Gradient: which way and how strongly to change a weight.
+- Optimizer (AdamW): the rule that updates the weights.
+- Learning rate: size of each update.
+- Warmup: slowly raising the learning rate at the start.
+- Gradient clipping: capping gradient size.
+- Checkpoint: a saved copy of the model and training state.
+- fp16: 16-bit numbers, for faster GPU training.

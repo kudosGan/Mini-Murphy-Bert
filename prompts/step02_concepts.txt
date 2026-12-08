@@ -1,0 +1,9 @@
+I am building Mini-BERT (~7M params) from scratch in PyTorch to learn BERT.
+Project folder: C:\Users\kudosML\Desktop\mini-bert. Read PROGRESS.txt and TODO_LATER.txt first.
+
+Current step: Step 02 - BERT concepts: tokens, embeddings, attention.
+No code yet. Use tiny numeric examples I can check by hand.
+
+Explain in small, short pieces with simple words. Do not ask me quiz questions.
+At the end write notes/step02_concepts.txt, update GLOSSARY.txt and PROGRESS.txt,
+then wait for "next".

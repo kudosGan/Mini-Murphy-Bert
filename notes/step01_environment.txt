@@ -1,0 +1,45 @@
+STEP 01: ENVIRONMENT                                   2026-12-07
+
+WHAT WE BUILT
+A project virtual environment (.venv) with PyTorch that uses the GPU,
+and src/check_env.py to prove it works.
+
+KEY IDEAS
+- GPU: does many small calculations at the same time.
+- CUDA: lets PyTorch use an NVIDIA GPU.
+- venv: a private set of packages for this project only.
+
+SHAPES
+(rows, k) @ (k, cols) -> (rows, cols)     e.g. (2,3) @ (3,4) -> (2,4)
+
+CODE (src/check_env.py)
+- Top part: prints Python, PyTorch and CUDA versions.
+- device = "cuda" if available else "cpu": reused in later files.
+- Bottom test: random (2,3) @ (3,4) on the device, checks shape (2,4).
+
+RESULT
+PyTorch 2.14.1+cu126, CUDA 12.6, RTX 2070 SUPER 8.0 GB, capability 7.5.
+
+MISTAKES AND FIXES
+- Warning "Failed to initialize NumPy": fixed with pip install numpy.
+- "No module named torch" in the terminal: .venv was created before the
+  project moved to Desktop, so activate pointed to the old folder (python
+  came from C:\Python314). Fix: run C:\Python312\python.exe -m venv .venv
+  again, then reactivate. Avoid moving a venv.
+
+SELF-TEST
+1. What does a venv do?
+2. What does cu126 mean?
+3. What shape is (5,2) @ (2,7)?
+4. What does CUDA available: False suggest?
+5. Why use a GPU?
+
+ANSWERS
+1. Keeps this project's packages separate.
+2. Built for CUDA 12.6.
+3. (5,7)
+4. CPU-only PyTorch or a driver problem.
+5. It does many calculations in parallel.
+
+GO DEEPER LATER
+- Mixed precision (fp16) to train faster.
